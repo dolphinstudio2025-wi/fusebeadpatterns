@@ -1,32 +1,40 @@
 # Fuse Bead Pattern Generator
 
-A Python tool that converts pixel art images into fuse bead (perler/Hama) pattern grids with color matching and PDF export.
+A small Python tool that turns an image into a fuse bead / perler style colour grid you can print on graph paper.
+
+It reads an image, downsamples it to a workable bead grid, snaps every pixel to the nearest brand colour, and saves the result as an image (PNG) or a PDF.
 
 ## What it does
 
-1. **Pixel art to bead pattern** — converts any image into a grid suitable for fuse bead crafting
-2. **Color matching** — maps RGB values to Hama/Perler/Pele brand colors
-3. **PDF export** — generates print-ready PDF pattern sheets with grid lines and color codes
+- **Image to bead grid** — resizes any image to a bead grid and draws one coloured square per bead.
+- **Brand colour matching** — snaps each pixel to the closest colour in a built-in palette:
+  - `hama` — 12 named colours
+  - `perler` — 12 named colours
+- **Image or PDF output** — saves the grid to whatever path you give `--output`. A `.png` (or `.jpg`) path produces an image; a `.pdf` path produces a PDF.
 
 ## Quick start
 
 ```bash
 pip install Pillow
-python pattern_generator.py input.png --colors hama --output pattern.pdf
+python pattern_generator.py input.png --colors hama --output pattern.png
 ```
 
-## Color palette support
+`--colors` picks the palette: `hama` (default) or `perler`.
+`--output` / `-o` sets the output file path; the format follows the extension (`.png`, `.jpg`, `.pdf`).
 
-| Brand | Colors | Code suffix |
-|-------|--------|-------------|
-| Hama  | 52     | N, M, G     |
-| Perler| 43     | Fusion      |
-| Pele  | 48     | Peak       |
+## Colour palettes
+
+Each built-in palette has 12 named colours:
+
+| Brand  | Colours |
+|--------|---------|
+| Hama   | 12      |
+| Perler | 12      |
 
 ## Links
 
-- [FuseBeadPatterns — Digital perler bead patterns for makers](https://fusebeadpatterns.com/)
+- [FuseBeadPatterns — Digital perler bead patterns for makers](https://fusebeadpatterns.com/en/tools/photo-to-pattern/)
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).
